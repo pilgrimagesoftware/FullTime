@@ -1,9 +1,9 @@
 # Develop Full Time
 
-Knot prompt for a development session. Copy the goal to the clipboard before running it. Update this file and the Knot prompt together.
+Knot prompt for a development session. Knot asks for the goal when you run it. Update this file and the Knot prompt together.
 
 ```text
-Develop Full Time (meta-repo and submodules). Goal: {{clipboard}}
+Develop Full Time (meta-repo and submodules). Goal: {{user_input}}
 (a goal or milestone; empty = work the open OpenSpec queue).
 
 Start
