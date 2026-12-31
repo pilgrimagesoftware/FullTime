@@ -60,11 +60,11 @@ clear; otherwise hand back to the user.
 ### 8. Merge
 
 Confirm with the user before merging, unless they've already authorized auto-merge for this
-task - merging into `develop` is a shared, visible action. Default to squash merge (per
-`docs/git-flow.md`: "squash keeps history cleaner"), or ask if the repo's convention differs:
+task - merging into `develop` is a shared, visible action. Use a merge commit, never squash
+(`docs/git-flow.md`, ADR 0001):
 
 ```
-gh pr merge <n> --squash --delete-branch
+gh pr merge <n> --merge --delete-branch
 ```
 
 `--delete-branch` removes the remote branch; it does not touch the local worktree.

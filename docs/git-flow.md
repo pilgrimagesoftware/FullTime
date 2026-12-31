@@ -59,7 +59,7 @@ To re-run a failed release, run **Release** manually with the existing tag as th
 git switch master
 git pull
 git switch -c hotfix/fix-panic-on-empty-input
-# fix, bump the patch version, commit
+# fix, bump the patch version, update CHANGELOG.md, commit
 ```
 
 Open a PR into `master` and merge it. **Tag Release** only tags `release/*` merges, so push the `v<version>` tag
