@@ -1,83 +1,55 @@
 # Git Submodules
 
-- **Meta-repository Pattern**: This is a top-level organizational repository. Actual development happens in the
-  submodules.
-- **Language-Specific SDKs**: Each language SDK (Go, Python, Rust, Swift) is maintained as a separate repository,
-  allowing independent versioning and release cycles.
-- **Shared API Documentation**: The `dtrpg-sdk/api` submodule contains the source of truth for API specifications
-  used across all SDK implementations.
-- **Nested Submodules**: Both `dtrpg-sdk` and `dtrpg-app` are meta-repositories themselves containing their own
-  submodules. Use `--recursive` flags when appropriate.
+`FullTime` is a meta-repository; development happens in the submodules.
+`Apps`, `Libs`, and `Plugins` are meta-repositories with their own submodules, so use `--recursive`.
+See [git-repos.md](git-repos.md) for the full tree.
 
 ## Initial Setup
 
 ```bash
-# Clone with all nested submodules
-git clone --recursive git@github.com:pilgrimagesoftware/dtrpg.git
+git clone --recursive git@github.com:pilgrimagesoftware/FullTime.git
 
-# Or initialize submodules after cloning
+# Or, in an existing clone
 git submodule update --init --recursive
 ```
 
 ## Updating Submodules
 
 ```bash
-# Update all submodules to latest commits on their tracked branches
+# Update all direct submodules to the latest commit on their tracked branches
 git submodule update --remote --merge
 
-# Update specific submodule
-git submodule update --remote --merge dtrpg-sdk
+# Update one submodule
+git submodule update --remote --merge Libs
 
-# Update nested submodules within dtrpg-sdk
-cd dtrpg-sdk && git submodule update --remote --merge
+# Update nested submodules
+git -C Libs submodule update --remote --merge
 ```
 
-## Checking Submodule Status
+## Checking Status
 
 ```bash
-# Check status of direct submodules
-git submodule status
-
-# Check nested submodules
-cd dtrpg-sdk && git submodule status
-cd dtrpg-app && git submodule status
+git submodule status --recursive
 ```
 
 ## Making Changes
 
-When making changes to submodules:
-1. Navigate into the submodule directory
-2. Make changes and commit within the submodule
-3. Push the submodule changes to its remote
-4. Return to the parent repository and commit the updated submodule reference
-5. Push the parent repository changes
-
-```bash
-cd dtrpg-sdk/swift
-# Make changes, commit, push
-git add . && git commit -m "Update swift SDK"
-git push
-
-cd /Users/paulyhedral/Code/DriveThruRPG/dtrpg
-git add dtrpg-sdk
-git commit -m "Update dtrpg-sdk submodule"
-git push
-```
+1. In the submodule, branch from its integration branch (`develop`, or `master` for meta-repositories).
+2. Commit, push the branch, and open a pull request.
+3. After it merges, update the submodule pointer in the parent repository through its own pull request.
+4. Repeat up the tree, innermost repository first.
 
 ## Common Issues
 
-### Detached HEAD State
+### Detached HEAD
 
-Submodules often end up in detached HEAD state. Before making changes, ensure you're on a branch:
+Submodules are often checked out detached. Switch to a branch before making changes:
 
 ```bash
-cd <submodule-directory>
-git checkout master  # or appropriate branch
+git -C <submodule-directory> switch <branch>
 ```
 
 ### Submodule Not Initialized
-
-If a submodule directory is empty or shows errors:
 
 ```bash
 git submodule update --init --recursive

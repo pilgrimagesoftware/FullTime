@@ -2,34 +2,35 @@
 
 ## Repository Structure
 
-This repository contains two main meta-repositories as git submodules:
+All repositories live in the `pilgrimagesoftware` GitHub organization.
+`FullTime` is the root meta-repository.
 
-- **dtrpg-sdk** - SDK implementations across multiple languages (Go, Node/TypeScript, Python, Rust, Swift)
-  - `go` - Go SDK implementation
-  - `js` - Node/TypeScript SDK implementation
-  - `python` - Python SDK implementation
-  - `rust` - Rust SDK implementation
-  - `swift` - Swift SDK implementation
+| Path | Repository |
+|---|---|
+| `.` | `FullTime` |
+| `Apps` | `FullTime-Apps` |
+| `Apps/rust` | `FullTime.rs` |
+| `Libs` | `FullTime-Libs` |
+| `Libs/plugin-api` | `fulltime-plugin-api` |
+| `Libs/openligadb` | `openligadb` |
+| `Libs/openligadb/rust` | `openligadb.rs` |
+| `Libs/sportdbdev` | `FullTime-Lib-SportDBDev` |
+| `Libs/sportdbdev/rust` | `sportdbdev.rs` |
+| `Libs/thesportsdbcom` | `FullTime-Lib-TheSportsDBCom` |
+| `Libs/thesportsdbcom/rust` | `thesportsdbcom.rs` |
+| `Plugins` | `FullTime-Plugins` |
+| `Plugins/<League>` | `FullTime-Plugin-<League>` |
+| `Data` | `FullTime-Data` |
+| `Design` | `FullTime-Design` |
 
-- **dtrpg-app** - Desktop application implementations
-  - `rust` - Rust-based desktop application (macOS, Windows, Linux; gpui UI framework)
-  - `swift` - Swift-based desktop application (macOS)
-
-It also contains the `dtrpg-api` repository as a submodule where the API documentation and 
-configuration are kept. This repository is a submodule of several of the other repositories,
-so that any repo that needs access to the API documentation can simply update the submodule
-and get the latest version.
+`<League>` is one of `Bundesliga`, `EPL`, `LaLiga`, `MLS`, `NWSL`, `NationalTeams`, or `SerieA`.
+`Apps/rust` also mounts the Bundesliga plugin at `plugins/bundesliga`.
 
 ## Branches
 
-All meta-repositories use the `master` branch as the source of truth.
-
-All code repositories use the `develop` branch as the source of truth, with the "Git Flow" process for branch creation
-and merging.
-
-The `dtrpg-api` repository is also a submodule of each of the `*-sdk` repositories, so that the `openapi.yaml` spec file
-is maintained in the `dtrpg-api` repository and synchronized to the `*-sdk` repositories through submodule updates.
+- Meta-repositories (`FullTime`, `FullTime-Apps`, `FullTime-Libs`, `FullTime-Plugins`) use `master`.
+- Code repositories use `develop` for integration and `master` for releases. See [git-flow.md](git-flow.md).
 
 ## Commit Messages
 
-Commit messages follow the "Conventional Commits" format: https://www.conventionalcommits.org/en/v1.0.0/
+Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/).
