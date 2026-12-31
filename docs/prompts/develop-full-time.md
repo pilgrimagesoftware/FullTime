@@ -1,10 +1,11 @@
 # Develop Full Time
 
-Knot prompt for a development session. Knot asks for the goal when you run it. Update this file and the Knot prompt together.
+Knot prompt for a development session. Use it as a startup prompt; it asks for the goal. Startup prompts can't take `{{user_input:…}}` values. Update this file and the Knot prompt together.
 
 ```text
-Develop Full Time (meta-repo and submodules). Goal: {{user_input}}
-(a goal or milestone; empty = work the open OpenSpec queue).
+Develop Full Time (meta-repo and submodules).
+Before anything else, ask me for this session's goal and wait for my reply.
+"queue" means work the open OpenSpec queue.
 
 Start
 1. Read .state/99_next_action.md if present, `openspec list` in the root and each submodule
