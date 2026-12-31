@@ -10,18 +10,18 @@
 
 ## 2. Missing Submodule Mappings (`FullTime-Libs`, base `master`)
 
-- [ ] 2.1 Add `sportdbdev` (`git@github.com:pilgrimagesoftware/FullTime-Lib-SportDBDev.git`) and `thesportsdbcom` (`git@github.com:pilgrimagesoftware/FullTime-Lib-TheSportsDBCom.git`) entries to `Libs/.gitmodules`; verify `git -C Libs submodule status --recursive` exits 0 with no unmapped-submodule errors.
+- [x] 2.1 Add `sportdbdev` (`git@github.com:pilgrimagesoftware/FullTime-Lib-SportDBDev.git`) and `thesportsdbcom` (`git@github.com:pilgrimagesoftware/FullTime-Lib-TheSportsDBCom.git`) entries to `Libs/.gitmodules`; verify `git -C Libs submodule status --recursive` exits 0 with no unmapped-submodule errors.
 
 ## 3. Remove Squash Advice in Library `RELEASING.md` Files (base `develop`)
 
-- [ ] 3.1 Update `Libs/plugin-api/RELEASING.md` to replace squash-merge guidance with merge-commits-only guidance; verify `grep -i squash Libs/plugin-api/RELEASING.md` only appears in a prohibition (or not at all).
-- [ ] 3.2 Update `Libs/openligadb/rust/RELEASING.md` to replace squash-merge guidance with merge-commits-only guidance; verify no squash recommendation remains.
-- [ ] 3.3 Update `Libs/sportdbdev/rust/RELEASING.md` to replace squash-merge guidance with merge-commits-only guidance; verify no squash recommendation remains.
-- [ ] 3.4 Update `Libs/thesportsdbcom/rust/RELEASING.md` to replace squash-merge guidance with merge-commits-only guidance; verify no squash recommendation remains.
+- [x] 3.1 Update `Libs/plugin-api/RELEASING.md` to replace squash-merge guidance with merge-commits-only guidance; verify `grep -i squash Libs/plugin-api/RELEASING.md` only appears in a prohibition (or not at all).
+- [x] 3.2 Update `Libs/openligadb/rust/RELEASING.md` to replace squash-merge guidance with merge-commits-only guidance; verify no squash recommendation remains.
+- [x] 3.3 Update `Libs/sportdbdev/rust/RELEASING.md` to replace squash-merge guidance with merge-commits-only guidance; verify no squash recommendation remains.
+- [x] 3.4 Update `Libs/thesportsdbcom/rust/RELEASING.md` to replace squash-merge guidance with merge-commits-only guidance; verify no squash recommendation remains.
 
 ## 4. Submodule Pointer Integration
 
-- [ ] 4.1 Bump submodule pointers inside-out (`Libs` -> `FullTime`) after child PRs merge and verify `git submodule status --recursive` succeeds from the root repo.
+- [x] 4.1 Bump submodule pointers inside-out (`Libs` -> `FullTime`) after child PRs merge and verify `git submodule status --recursive` succeeds from the root repo.
 
 ## Workflow follow-up
 
